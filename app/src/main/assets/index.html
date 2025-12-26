@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+  
+  <html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-tap-highlight" content="no" />
+    <meta name="viewport" content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" />
+    <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src *" />
+    <link rel="stylesheet" type="text/css" href="css/index.css" />
+
+    <title>Väga lahe Kalkulaator</title>
+
+
+
+
+
+
+
+    <script>
+        function init() {
+            document.addEventListener("deviceready", seadeOnValmis, false)
+        }
+
+        // kytus js
+
+        function kytus() {
+            var y = document.getElementById("pikkus").value;
+            var z = document.getElementById("tangitud").value;
+            var protsent = parseFloat(z) * 100;
+            var vastus = protsent / parseFloat(y);
+            var vastus2 =Math.round(vastus * 100) / 100
+            if (Boolean(y) && Boolean(z)){
+            document.getElementById('vastusekast1').innerHTML = "Keskmine kütusekulu: " + vastus2 + "L/100km";
+            }
+            else{
+                document.getElementById('vastusekast1').innerHTML = "Ma ei oska mõtteid lugeda.";
+            }
+        }
+
+        // teekond js
+
+        function teekond() {
+            var y = document.getElementById("kulu").value;
+            var z = document.getElementById("tangitud2").value;
+            var protsent = parseFloat(z) * 100;
+            var vastus = protsent / parseFloat(y);
+            var vastus2 =Math.round(vastus * 100) / 100
+            if (Boolean(y) && Boolean(z)){
+                document.getElementById('vastusekast2').innerHTML = "Saad sõita: " + vastus2 + " km";
+            }
+            else{
+                document.getElementById('vastusekast2').innerHTML = "Ma ei oska mõtteid lugeda.";
+            }
+        }
+
+        //tankida js
+
+        function tankida() {
+            var x = document.getElementById("kulu2").value;
+            var y = document.getElementById("pikkus2").value;
+            var z = document.getElementById("hind").value;
+            var protsent = parseFloat(y) / 100;
+            var vastus = parseFloat(x) * protsent
+            var vastus2 = parseFloat(x) * protsent * parseFloat(z);
+            var vastus3 =Math.round(vastus * 100) / 100
+            var vastus4 =Math.round(vastus2 * 100) / 100
+            
+            if (Boolean(x) && Boolean(y) && Boolean(z)){
+                document.getElementById('vastusekast3').innerHTML = "Kulub kokku: " + vastus3 + " L, mis maksab: " + vastus4 + " €";
+            } 
+            else if (Boolean(x) && Boolean(y)){
+                document.getElementById('vastusekast3').innerHTML = "Kulub kokku: " + vastus3 + " L";
+            }
+            else {
+                document.getElementById('vastusekast3').innerHTML = "Ma ei oska mõtteid lugeda.";
+            }
+        }
+
+
+             // segu js
+
+             function segu() {
+            var y = document.getElementById("kogus").value;
+            var z = document.getElementById("suhe").value;
+            var vastus = parseFloat(y) / parseFloat(z);
+            var vastus2 = vastus * 1000;
+            var vastus3 =Math.round(vastus2 * 100) / 100;
+            if (Boolean(y) && Boolean(z)){
+                document.getElementById('vastusekast5').innerHTML = "Pead lisama " + vastus3 + " ml õli";
+            }
+            else{
+                document.getElementById('vastusekast5').innerHTML = "Ma ei oska mõtteid lugeda.";
+            }
+        }
+
+                        //takistus js
+
+                        function takistus() {
+            var z = document.getElementById("kaabli_labimoot").value;
+            var x = document.getElementById("kaabli_pikkus").value;
+      //      var protsent = parseFloat(x) / 100;
+      //      var alla = parseFloat(z) * protsent;
+      //      var vastus = parseFloat(z) - alla;
+      //      var vastus2 =Math.round(vastus * 100) / 100
+if (document.getElementById('r1').checked)
+{
+    var vastus = (0.01678*x)/z
+    document.getElementById('vastusekast6').innerHTML = vastus + " ohm";
+
+}else if (document.getElementById('r2').checked){
+
+    var vastus = (0.0265*x)/z
+    document.getElementById('vastusekast6').innerHTML = vastus + " ohm";
+
+}else{
+    document.getElementById('vastusekast6').innerHTML = "Ma ei oska mõtteid lugeda.";
+}
+
+         //   if (Boolean(x) && Boolean(z)){
+         //       document.getElementById('vastusekast6').innerHTML = "Toode maksab: " + vastus2 + " €";
+       //     }
+       //     else{
+          //      document.getElementById('vastusekast6').innerHTML = "Ma ei oska mõtteid lugeda.";
+      //  }
+       }
+
+    </script>
+    <link rel="stylesheet" href="css/themes/default/jquery.mobile-1.4.5.min.css">
+    <link rel="stylesheet" href="css/themes/dark/ee.css">
+    <link rel="stylesheet" href="css/themes/dark/jquery.mobile.icons.min.css">
+    <script src="js/jquery.js"></script>
+    <script src="js/jquery.mobile-1.4.5.min.js"></script>
+
+
+
+</head>
+
+<body onload="init()">
+
+        <!--avaleht page-->
+    
+    <div data-role="page" id="avaleht">
+        <div data-role="header">
+            <p style=text-align:center>Väga lahe Kalkulaator</p>
+        </div>
+        <div data-role="content">
+            <div data-role="controlgroup" id="nupud">
+                <a href="#kytus" data-role="button" data-mini="true" data-transition="none">Keskmine kütuse kulu</a>
+                <a href="#teekond" data-role="button" data-mini="true" data-transition="none">Kaugele kütusega jõuad?</a>
+                <a href="#tankida" data-role="button" data-mini="true" data-transition="none">Palju tankima pead?</a>
+                <a href="#segu" data-role="button" data-mini="true" data-transition="none">Bensiinisegu kalkulaator</a>
+            </div>
+            
+        </div>
+        <div data-role="footer" data-position="fixed">
+            <h4>Pekki, mis ma siia kirjutan?</h4>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+        <!--kytus page-->
+
+    <div data-role="page" id="kytus">
+        <div data-role="header">
+            <p style="height: 35px"><button type="button" onclick="history.back();" data-icon="arrow-l" style="margin-top: 0px" data-transition="none">Tagasi</button> Keskmine kütuse kulu</p>
+        </div>
+
+        <div data-role="content">
+            <form action="myform">
+                Sisesta teepikkus: (km) <input type="number" id="pikkus"><br>
+                Mitu liitrit tankisid? <input type="number" id="tangitud"><br>
+                <button type="button" onclick="kytus();" data-transition="none">Arvuta</button>
+            </form>
+
+            <br>
+
+            <strong>
+                <div id="vastusekast1"></div>
+            </strong>
+
+        </div>
+        <div data-role="footer" data-position="fixed">
+            <h4>Ikka mõtteid ei ole...</h4>
+        </div>
+    </div>
+
+        <!--teekond page-->
+
+    <div data-role="page" id="teekond">
+        <div data-role="header">
+
+            <p style="height: 35px"><button type="button" onclick="history.back();" data-icon="arrow-l" style="margin-top: 0px" data-transition="none">Tagasi</button> Kaugele kütusega jõuad?</p>
+        </div>
+        <div data-role="content">
+            <form action="myform">
+                Sisesta auto keskmine kütusekulu: (L/100km) <input type="number" id="kulu"><br>
+                Mitu liitrit tankisid? <input type="number" id="tangitud2"><br>
+                <button type="button" onclick="teekond();">Arvuta</button>
+            </form>
+
+            <br>
+
+            <strong>
+                <div id="vastusekast2"></div>
+            </strong>
+        </div>
+        <div data-role="footer" data-position="fixed">
+            <h4>Miks ma selle üldse siia panin?</h4>
+        </div>
+    </div>
+
+        <!--tankida page-->
+
+    <div data-role="page" id="tankida">
+        <div data-role="header">
+            <p style="height: 35px"><button type="button" onclick="history.back();" data-icon="arrow-l" style="margin-top: 0px" data-transition="none">Tagasi</button> Palju tankima pead?</p>
+        </div>
+        <div data-role="content">
+            <form action="myform">
+                Sisesta auto keskmine kütusekulu: (L/100km) <input type="number" id="kulu2"><br>
+                sisesta teepikkus: (km) <input type="number" id="pikkus2"><br>
+                Sisesta kütuse liitri hind: <input type="number" id="hind"><br>
+                <button type="button" onclick="tankida();">Arvuta</button>
+            </form>
+
+            <br>
+
+            <strong>
+                <div id="vastusekast3"></div>
+            </strong>
+        </div>
+        <div data-role="footer" data-position="fixed">
+            <h4>trololololo</h4>
+        </div>
+    </div>
+
+
+
+
+<!--segu page-->
+
+    <div data-role="page" id="segu">
+        <div data-role="header">
+
+            <p style="height: 35px"><button type="button" onclick="history.back();" data-icon="arrow-l" style="margin-top: 0px" data-transition="none">Tagasi</button> Bensiinisegu kalkulaator</p>
+        </div>
+        <div data-role="content">
+            <form action="myform">
+                Sisesta bensiini kogus: (L) <input type="number" id="kogus"><br>
+                Sisesta vajaminev besniini ja õli suhe: (1:...) <input type="number" id="suhe"><br>
+                <button type="button" onclick="segu();">Arvuta</button>
+            </form>
+
+            <br>
+
+            <strong>
+                <div id="vastusekast5"></div>
+            </strong>
+        </div>
+        <div data-role="footer" data-position="fixed">
+            <h4>Täna jälle me joome bensiini</h4>
+        </div>
+    </div>
+
+
+
+
+
+    <script type="text/javascript" src="js/index.js"></script>
+
+</body>
+
+</html>
